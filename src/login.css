@@ -1,0 +1,76 @@
+/* Shared visual language with the approved graphite and red staff dashboard. */
+.login-page {
+  --live-bg: #f2f3f7;
+  --live-panel: #fff;
+  --live-panel-alt: #f5f5f8;
+  --live-text: #25262d;
+  --live-muted: #666873;
+  --live-border: #dedfe7;
+  --live-accent: #cf1326;
+  --live-accent-hover: #af0b1c;
+  --live-danger: #c81c31;
+  min-height: 100svh;
+  padding: 32px 16px;
+  align-items: center;
+  background: radial-gradient(ellipse at 20% 0%, #e8ebf3, transparent 60%), var(--live-bg);
+}
+:root[data-theme='dark'] .login-page {
+  --live-bg: #121319;
+  --live-panel: #1d1e26;
+  --live-panel-alt: #252630;
+  --live-text: #f0f0f5;
+  --live-muted: #b0b1bd;
+  --live-border: #3b3c49;
+  --live-danger: #ff8c99;
+  background: radial-gradient(ellipse at 20% 0%, #29232e, transparent 60%), var(--live-bg);
+}
+.login-page .live-login {
+  width: min(440px, 100%);
+  margin: auto;
+  padding: 0 28px 22px;
+  border-radius: 16px;
+  box-shadow: 0 12px 40px #171c3014;
+  overflow: hidden;
+}
+.login-page .live-brand {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin: 0 -28px 26px;
+  padding: 28px;
+  gap: 16px;
+  background: linear-gradient(110deg, #292a32, #121319);
+  border-bottom: 3px solid #cf1326;
+  color: #fff;
+}
+.login-page .live-brand::after {
+  content: '';
+  position: absolute;
+  inset: auto auto -45px -35px;
+  width: 180px;
+  height: 85px;
+  border-radius: 50%;
+  transform: rotate(-35deg);
+  background: linear-gradient(0deg, #be0b2600, #e1142b55);
+  z-index: -1;
+}
+.login-page .live-brand b { font-size: 21px; }
+.login-page .live-brand .brand-mark { color: #e1142b; }
+.login-page .live-brand span:not(.brand-mark) { color: #c4c5cf; font-size: 11px; line-height: 1.9; }
+.login-page h1 { font-size: 23px; margin: 0 0 8px; }
+.login-page .live-login > p { line-height: 1.9; }
+.login-page .live-login form { gap: 16px; margin-top: 24px; }
+.login-page .live-field { gap: 8px; color: var(--live-text); }
+.login-page .live-field input { min-height: 48px; font-size: 16px; border-radius: 9px; }
+.login-page .live-field input:focus-visible { outline-width: 2px; outline-offset: 2px; }
+.login-page .live-field input:autofill { box-shadow: inset 0 0 0 1000px var(--live-panel-alt); -webkit-text-fill-color: var(--live-text); }
+.login-page .live-primary { min-height: 46px; background: linear-gradient(270deg, #df1029, #b30c20); border-color: #cf1326; font-weight: 700; }
+.login-page .live-primary:hover { background: #af0b1c; }
+.login-page .live-secondary { min-height: 44px; background: var(--live-panel-alt); }
+.login-page .live-theme { width: 100%; justify-content: center; margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--live-border); font-size: 12px; }
+@media (max-width: 400px) {
+  .login-page { padding: 20px 14px; }
+  .login-page .live-login { padding-inline: 22px; }
+  .login-page .live-brand { margin-inline: -22px; padding: 24px 22px; gap: 10px; }
+  .login-page .live-brand b { font-size: 19px; }
+}

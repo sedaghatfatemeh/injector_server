@@ -13,6 +13,7 @@ import Dialog from './Dialog.jsx';
 import { readTheme, rememberTheme, shellText } from './locale.js';
 import DashboardOverview, { BrandMark, StaffMasthead } from './DashboardOverview.jsx';
 import './dashboard.css';
+import './login.css';
 import DeviceModels, { DeviceModelSelect } from './DeviceModels.jsx';
 import './device-models.css';
 import ListStatusFilter, { ListPagination } from './ListStatusFilter.jsx';
@@ -290,10 +291,10 @@ export default function LiveConsole() {
       onClick={() => navigate(key)}><Icon size={18}/>{title}</button>,
   )}</nav>;
 
-  if (initializing) return <main className="live-app" dir="rtl"><section className="live-login"><p role="status">{shellText.restoringSession}</p></section></main>;
+  if (initializing) return <main className="live-app login-page" dir="rtl"><section className="live-login"><p role="status">{shellText.restoringSession}</p></section></main>;
 
   if (!authenticated) {
-    return <main className="live-app" dir="rtl"><section className="live-login"><div className="live-brand"><Cpu/><div><b>پیشگامان شرق</b><span>سامانه مدیریت دستگاه‌ها</span></div></div><h1>ورود به سامانه</h1><p>با حساب ایجادشده توسط مدیر کل وارد شوید.</p>
+    return <main className="live-app login-page" dir="rtl"><section className="live-login"><div className="live-brand"><BrandMark/><div><b>پیشگامان شرق</b><span>سامانه مدیریت و پایش دستگاه‌های تست انژکتور</span></div></div><h1>ورود به سامانه</h1><p>با حساب ایجادشده توسط مدیر کل وارد شوید.</p>
       {initializing && <p role="status">در حال اتصال به سامانه…</p>}
       <form onSubmit={signIn}><Field label="ایمیل"><input name="email" type="email" dir="ltr" autoComplete="username" required value={email} onChange={(event) => setEmail(event.target.value)}/></Field><Field label="گذرواژه"><input name="password" type={showPassword ? 'text' : 'password'} autoComplete="current-password" required value={password} onChange={(event) => setPassword(event.target.value)}/></Field><button type="button" className="live-secondary" aria-pressed={showPassword} onClick={() => setShowPassword(value => !value)}>{showPassword ? 'پنهان‌کردن گذرواژه' : 'نمایش گذرواژه'}</button>{error&&<p className="live-error" role="alert">{error}</p>}<button className="live-primary" disabled={busy}>{busy?'در حال ورود…':'ورود'}</button></form>
       <button className="live-theme" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>{theme === 'dark' ? <Sun/> : <Moon/>} تغییر پوسته</button></section></main>;
